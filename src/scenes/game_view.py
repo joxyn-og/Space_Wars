@@ -5,6 +5,7 @@ import random
 import arcade
 
 from src import settings as se
+from src.entities import player as pl
 from src.scenes import star_bg as star
 
 
@@ -12,13 +13,27 @@ class GameView(arcade.View):
     def __init__(self):
         super().__init__()
 
+        #Varibles that hold sprite lists
+        self.player = pl.Player()
         self.stars_list = arcade.SpriteList()
+        self.player_list = self.player.player_sprite_list
 
 
         self.background_color = (26, 26, 26)
+    
+    def setup(self):
+        """Set up the game and initialize th varibles"""
+        #set up the player
+        self.player_sprite = pl.Player("assets/images/su-1space_ranger.png")
+        self.player_sprite.center_x = 50
+        self.player_sprite.center_y = 50
+        self.player_list.append(self.player_sprite)
 
     def start_starfall(self):
-        """set up star fall and initialize varibles"""
+        """
+        sets up star fall and initialize varibles that
+        work as stars in the background like outer space
+        """
         for i in range(se.STAR_COUNT):
             #create star instance
             star_ = star.Stars(
@@ -35,6 +50,7 @@ class GameView(arcade.View):
     def on_draw(self):
         """Render things on the screen"""
         self.clear()
+        self.player_list.draw()
         self.stars_list.draw()
 
     def on_update(self, delta_time):
