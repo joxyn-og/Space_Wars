@@ -10,12 +10,13 @@ def main():
 
     #Creat and set up the Game VIew
     game = game_view.GameView()
+    game.setup()
     game.start_starfall()
 
     #show the game view on the screen
     window.show_view(game)
 
-    #start the arcade game loop
+    #start the arcade game loopb
     arcade.run()
 
 if __name__ == "__main__":
