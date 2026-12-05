@@ -5,9 +5,11 @@ from src import settings as se
 
 class Player(arcade.Sprite):
     """a class to handle the player"""
-    def __init__(self):
+    def __init__(self, image_path, scale):
+        super().__init__(image_path, scale)
         self.player_sprite_list = arcade.SpriteList()
         self.player_speed = 7
+
         self.left_pressed = False
         self.right_pressed = False
         self.up_pressed = False

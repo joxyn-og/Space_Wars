@@ -11,6 +11,7 @@ def main():
     #Creat and set up the Game VIew
     game = game_view.GameView()
     game.start_starfall()
+    game.setup()
 
     #show the game view on the screen
     window.show_view(game)

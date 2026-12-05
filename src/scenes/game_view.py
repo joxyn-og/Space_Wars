@@ -24,7 +24,7 @@ class GameView(arcade.View):
     def setup(self):
         """Set up the game and initialize th varibles"""
         #set up the player
-        self.player_sprite = pl.Player("assets/images/su-1space_ranger.png")
+        self.player_sprite = pl.Player("assets/images/su-1space_ranger.png", se.SPRITE_SCALING)
         self.player_sprite.center_x = 50
         self.player_sprite.center_y = 50
         self.player_list.append(self.player_sprite)
